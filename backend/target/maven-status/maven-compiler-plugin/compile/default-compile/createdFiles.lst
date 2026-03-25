@@ -1,0 +1,9 @@
+com\ecommerce\backend\config\DataLoader.class
+com\ecommerce\backend\repository\UserRepository.class
+com\ecommerce\backend\config\CorsConfig.class
+com\ecommerce\backend\model\Product.class
+com\ecommerce\backend\repository\ProductRepository.class
+com\ecommerce\backend\controller\ProductController.class
+com\ecommerce\backend\controller\AuthController.class
+com\ecommerce\backend\model\User.class
+com\ecommerce\backend\BackendApplication.class

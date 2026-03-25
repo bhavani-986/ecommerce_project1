@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ecommerce App</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #f5f5f5;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #1e1e2f;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    #username {
+      font-size: 14px;
+    }
+
+    .nav-btn {
+      padding: 6px 12px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .logout {
+      background: #f44336;
+    }
+
+    .cart-btn {
+      background: #4caf50;
+      padding: 6px 12px;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* Banner */
+    .banner {
+      height: 250px;
+      background: linear-gradient(to right, #ff9800, #ff5722);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    #root {
+      padding: 30px;
+    }
+
+    /* Login Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 10px;
+      background: #4caf50;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      width: 100%;
+      padding: 10px;
+      background: #f44336;
+      color: white;
+      border: none;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>🛒 MyStore</h1>
+
+    <div class="nav-links">
+      <span id="username">Hello, Guest</span>
+      <button onclick="openLogin()" class="nav-btn">Login</button>
+      <button onclick="logout()" class="nav-btn logout">Logout</button>
+      <button class="cart-btn">🛒 Cart</button>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    Big Sale 🔥 Up to 50% OFF
+  </div>
+
+  <!-- React Content -->
+  <div id="root"></div>
+
+  <!-- Login Popup ONLY -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <h2>Login</h2>
+
+      <input type="text" id="loginUser" placeholder="Username" />
+      <input type="password" id="loginPass" placeholder="Password" />
+
+      <button onclick="submitLogin()" class="login-btn">Login</button>
+      <button onclick="closeLogin()" class="close-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    function openLogin() {
+      document.getElementById("loginModal").style.display = "flex";
+    }
+
+    function closeLogin() {
+      document.getElementById("loginModal").style.display = "none";
+    }
+
+    function submitLogin() {
+      const username = document.getElementById("loginUser").value;
+      const password = document.getElementById("loginPass").value;
+
+      if (!username || !password) {
+        alert("Enter username & password");
+        return;
+      }
+
+      // Demo login
+      if (username === "admin" && password === "1234") {
+        document.getElementById("username").innerText = "Hello, " + username;
+        closeLogin();
+      } else {
+        alert("Invalid credentials");
+      }
+    }
+
+    function logout() {
+      document.getElementById("username").innerText = "Hello, Guest";
+    }
+  </script>
+
+</body>
+</html>
